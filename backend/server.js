@@ -2,6 +2,8 @@ const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const dotenv = require('dotenv');
+const dns = require('dns');
+
 
 dotenv.config();
 
@@ -14,6 +16,10 @@ const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 const { startMonitoringCron } = require('./services/monitorService');
 
 const app = express();
+
+
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 // CORS configuration
 app.use(
