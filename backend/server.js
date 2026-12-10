@@ -24,7 +24,10 @@ dns.setServers(["8.8.8.8", "8.8.4.4"]);
 // CORS configuration
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+     origin: [
+        'http://localhost:5173',
+        'https://apitestandmoniter.netlify.app'
+    ],
     credentials: true,
   })
 );
